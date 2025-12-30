@@ -60,9 +60,65 @@ const KnxDeviceNode: React.FC<{ data: any }> = ({ data }) => {
   );
 };
 
-// Custom node types
+// Custom Edge Component to display KNX address
+const CustomEdge: React.FC<{
+  id: string;
+  sourceX: number;
+  sourceY: number;
+  targetX: number;
+  targetY: number;
+  sourcePosition: Position;
+  targetPosition: Position;
+  style?: React.CSSProperties;
+  data?: any;
+  markerEnd?: string;
+}> = ({ 
+  sourceX, 
+  sourceY, 
+  targetX, 
+  targetY, 
+  style = {},
+  data,
+  markerEnd
+}) => {
+  const edgePath = `M${sourceX},${sourceY} C${sourceX + 100},${sourceY} ${targetX - 100},${targetY} ${targetX},${targetY}`;
+  
+  return (
+    <>
+      <path
+        id={`edge-${sourceX}-${sourceY}-${targetX}-${targetY}`}
+        style={style}
+        className="react-flow__edge-path"
+        d={edgePath}
+        markerEnd={markerEnd}
+      />
+      {data?.knxAddress && (
+        <text>
+          <textPath
+            href={`#edge-${sourceX}-${sourceY}-${targetX}-${targetY}`}
+            style={{
+              fontSize: '12px',
+              fill: '#6b7280',
+              dominantBaseline: 'middle',
+              textAnchor: 'middle'
+            }}
+            startOffset="50%"
+          >
+            {data.knxAddress}
+          </textPath>
+        </text>
+      )}
+    </>
+  );
+};
+
+// Custom node and edge types
 const nodeTypes = {
   knxDevice: KnxDeviceNode
+};
+
+const edgeTypes = {
+  custom: CustomEdge
 };
 
 // Initial nodes and edges for demo
@@ -101,6 +157,16 @@ const App: React.FC = () => {
   const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
 
+  // Function to generate a unique KNX address
+  const generateKnxAddress = (): string => {
+    // Generate a random but valid KNX group address (1.2.3 format)
+    const mainGroup = Math.floor(Math.random() * 31) + 1;  // 1-31
+    const middleGroup = Math.floor(Math.random() * 7);     // 0-7
+    const subGroup = Math.floor(Math.random() * 255);     // 0-255
+    
+    return `${mainGroup}.${middleGroup}.${subGroup}`;
+  };
+
   const onConnect = useCallback(
     (connection: Connection) => {
       // Validate connection types before allowing
@@ -116,6 +182,8 @@ const App: React.FC = () => {
         if (sourceComObject && targetComObject) {
           // Check if types match (simple string comparison for now)
           if (sourceComObject.type === targetComObject.type) {
+            const knxAddress = generateKnxAddress();
+            
             const newEdge = {
               ...connection,
               id: `edge-${connection.source}-${connection.target}-${Date.now()}`,
@@ -124,10 +192,15 @@ const App: React.FC = () => {
                 sourceType: sourceComObject.type,
                 targetType: targetComObject.type,
                 sourceName: sourceComObject.name,
-                targetName: targetComObject.name
+                targetName: targetComObject.name,
+                knxAddress: knxAddress,
+                addressType: 'Group Address'
               }
             };
             setEdges(prev => addEdge(newEdge, prev));
+            
+            // Show the assigned KNX address
+            alert(`✅ Connection established!\nKNX Address: ${knxAddress}\nType: ${sourceComObject.type}`);
             return;
           } else {
             // Types don't match - show error
@@ -152,6 +225,7 @@ const App: React.FC = () => {
         onEdgesChange={onEdgesChange}
         onConnect={onConnect}
         nodeTypes={nodeTypes}
+        edgeTypes={edgeTypes}
         fitView
       >
         <Controls />
