@@ -130,7 +130,7 @@ const CustomEdge: React.FC<{
               userSelect: 'none'
             }}
           >
-            {data.knxAddress}
+            {data.knxAddress}{data.isShared ? ' (Shared)' : ''}
           </text>
         </>
       )}
@@ -227,11 +227,20 @@ const App: React.FC = () => {
               edge.sourceHandle === connection.sourceHandle
             );
 
-            // In real KNX, multiple actuators can listen to the same group address
-            // For visualization, we'll show this as separate connections with the same address
-            // Note: True forking would require a custom React Flow implementation
-            
-            const knxAddress = generateKnxAddress();
+            // Check if this source output already has a connection
+            const existingEdge = edges.find(edge => 
+              edge.source === connection.source && 
+              edge.sourceHandle === connection.sourceHandle
+            );
+
+            let knxAddress;
+            if (existingEdge?.data?.knxAddress) {
+              // Reuse the same KNX address for broadcast/multicast
+              knxAddress = existingEdge.data.knxAddress;
+            } else {
+              // Generate new KNX address for first connection
+              knxAddress = generateKnxAddress();
+            }
             
             const newEdge = {
               ...connection,
@@ -244,8 +253,7 @@ const App: React.FC = () => {
                 targetName: targetComObject.name,
                 knxAddress: knxAddress,
                 addressType: 'Group Address',
-                // Note: In real implementation, this would be a single forked connection
-                // Current limitation: React Flow shows separate lines with same address
+                isShared: !!existingEdge  // Mark if this address is shared
               }
             };
             setEdges(prev => addEdge(newEdge, prev));
