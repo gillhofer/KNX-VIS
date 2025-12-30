@@ -130,7 +130,7 @@ const CustomEdge: React.FC<{
               userSelect: 'none'
             }}
           >
-            {data.knxAddress}
+            {data.knxAddress}{data.isBroadcast ? ' (Broadcast)' : ''}
           </text>
         </>
       )}
@@ -174,6 +174,19 @@ const initialNodes: Node[] = [
         { id: '2', name: 'Feedback', type: '5.001', direction: 'output' }  // Different type for testing
       ]
     }
+  },
+  {
+    id: '3',
+    type: 'knxDevice',
+    position: { x: 400, y: 300 },
+    data: {
+      label: 'MDT Actuator 2',
+      type: 'Actuator',
+      comObjects: [
+        { id: '1', name: 'Switch', type: '1.001', direction: 'input' },
+        { id: '2', name: 'Feedback', type: '5.001', direction: 'output' }
+      ]
+    }
   }
 ];
 
@@ -208,19 +221,33 @@ const App: React.FC = () => {
         if (sourceComObject && targetComObject) {
           // Check if types match (simple string comparison for now)
           if (sourceComObject.type === targetComObject.type) {
-            const knxAddress = generateKnxAddress();
+            // Check if this source already has a connection with the same KNX address
+            const existingEdge = edges.find(edge => 
+              edge.source === connection.source && 
+              edge.sourceHandle === connection.sourceHandle
+            );
+
+            let knxAddress;
+            if (existingEdge?.data?.knxAddress) {
+              // Reuse the same KNX address for multiple connections (broadcast)
+              knxAddress = existingEdge.data.knxAddress;
+            } else {
+              // Generate new KNX address for first connection
+              knxAddress = generateKnxAddress();
+            }
             
             const newEdge = {
               ...connection,
               id: `edge-${connection.source}-${connection.target}-${Date.now()}`,
-              type: 'custom',  // Use our custom edge type
+              type: 'custom',
               data: {
                 sourceType: sourceComObject.type,
                 targetType: targetComObject.type,
                 sourceName: sourceComObject.name,
                 targetName: targetComObject.name,
                 knxAddress: knxAddress,
-                addressType: 'Group Address'
+                addressType: 'Group Address',
+                isBroadcast: !!existingEdge  // Mark as broadcast if reusing address
               }
             };
             setEdges(prev => addEdge(newEdge, prev));
