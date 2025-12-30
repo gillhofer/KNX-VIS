@@ -158,7 +158,7 @@ const initialNodes: Node[] = [
       type: 'Sensor',
       comObjects: [
         { id: '1', name: 'Button Press', type: '1.001', direction: 'output' },
-        { id: '2', name: 'Status', type: '1.001', direction: 'output' }
+        { id: '2', name: 'Status', type: '1.001', direction: 'input' }
       ]
     }
   },
@@ -171,7 +171,7 @@ const initialNodes: Node[] = [
       type: 'Actuator',
       comObjects: [
         { id: '1', name: 'Switch', type: '1.001', direction: 'input' },
-        { id: '2', name: 'Feedback', type: '5.001', direction: 'input' }  // Different type for testing
+        { id: '2', name: 'Feedback', type: '5.001', direction: 'output' }  // Different type for testing
       ]
     }
   }
