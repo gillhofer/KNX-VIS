@@ -1,4 +1,6 @@
-# KNX-VIS - Changelog
+# ⚠️ KNX-VIS - Changelog (Brainstorming/Proof-of-Concept)
+
+**IMPORTANT: This changelog documents a brainstorming/proof-of-concept project, not a production-ready tool.**
 
 All notable changes to this project will be documented in this file.
 

@@ -1,5 +1,38 @@
-# KNX-VIS - KNX Visual Integration System
+# ⚠️ KNX-VIS - KNX Visual Integration System (Brainstorming/Proof-of-Concept)
 
+**⚠️ IMPORTANT: This is a Mistral Vibe-coded brainstorming project, NOT a working KNX parameterization tool!**
+
+---
+
+## ⚠️ Current State: Brainstorming/Proof-of-Concept
+
+**KNX-VIS (KNX Visual Integration System)** is currently a **vibe-coded brainstorming project** and **proof-of-concept** for a web-based KNX visualization tool. This is NOT a fully functional KNX parameterization system.
+
+### ❗ Important Limitations:
+- **NO actual parameterization** is possible
+- **NO device configuration** can be saved or loaded
+- **NO knxproj integration** exists yet
+- **Visual demonstration only** - shows concepts but lacks real functionality
+- **Brainstorming tool** - explores UI/UX ideas for KNX visualization
+
+### 🎯 Future Goals (Not Yet Implemented):
+- ⏳ **Visual Device Configuration**: Drag-and-drop interface for connecting KNX devices
+- ⏳ **Abstracted KNX Addresses**: Hide complexity while maintaining proper KNX behavior
+- ⏳ **Type-Safe Connections**: Ensure communication object compatibility
+- ⏳ **Broadcast Support**: Multiple actuators can listen to the same group address
+- ⏳ **Simplified Workflow**: Easier than traditional ETS parameterization
+
+## ⚠️ What This Actually Is
+
+This is a **Mistral Vibe-coded brainstorming project** that demonstrates:
+- Visual concepts for KNX device connections
+- KNX address management ideas
+- Communication object visualization
+- Broadcast/multicast patterns
+- UI/UX exploration for KNX tools
+
+**This is NOT a working KNX parameterization tool.** It's a visual exploration of what could be built.
+=======
 ## 🎯 Project Goal
 
 **KNX-VIS (KNX Visual Integration System)** is a web-based tool for simplifying KNX device parameterization using a Node-RED like visual interface. The goal is to make KNX configuration more accessible by abstracting away complex KNX addresses and focusing on device connections.
