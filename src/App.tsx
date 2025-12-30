@@ -222,15 +222,20 @@ const App: React.FC = () => {
           // Check if types match (simple string comparison for now)
           if (sourceComObject.type === targetComObject.type) {
             // Check if this source output already has a connection
-            const existingEdge = edges.find(edge => 
-              edge.source === connection.source && 
-              edge.sourceHandle === connection.sourceHandle
-            );
+            // For KNX broadcast, we want to reuse the address if connecting from same output
+            const sourceKey = `${connection.source}-${connection.sourceHandle}`;
+            
+            const existingEdge = edges.find(edge => {
+              const edgeKey = `${edge.source}-${edge.sourceHandle}`;
+              return edgeKey === sourceKey;
+            });
 
             console.log('Debug: Checking for existing edge');
-            console.log('Source:', connection.source);
-            console.log('Source Handle:', connection.sourceHandle);
+            console.log('Source Key:', sourceKey);
             console.log('Existing edges:', edges.length);
+            edges.forEach((edge, index) => {
+              console.log(`Edge ${index}: ${edge.source}-${edge.sourceHandle} -> ${edge.target}-${edge.targetHandle}`);
+            });
             console.log('Found existing edge:', existingEdge);
 
             let knxAddress;
