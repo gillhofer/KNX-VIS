@@ -235,28 +235,13 @@ const App: React.FC = () => {
               return edgeKey === sourceKey;
             });
 
-            console.log('Debug: Checking for existing edge');
-            console.log('Source:', connection.source);
-            console.log('Source Handle:', connection.sourceHandle);
-            console.log('Source Key:', sourceKey);
-            console.log('Existing edges:', edges.length);
-            edges.forEach((edge, index) => {
-              const edgeKey = edge.sourceHandle 
-                ? `${edge.source}-${edge.sourceHandle}`
-                : edge.source;
-              console.log(`Edge ${index}: ${edgeKey} -> ${edge.target}-${edge.targetHandle}`);
-            });
-            console.log('Found existing edge:', existingEdge);
-
             let knxAddress;
             if (existingEdge?.data?.knxAddress) {
               // Reuse the same KNX address for broadcast/multicast
               knxAddress = existingEdge.data.knxAddress;
-              console.log('✅ Reusing address:', knxAddress);
             } else {
               // Generate new KNX address for first connection
               knxAddress = generateKnxAddress();
-              console.log('🆕 Generated new address:', knxAddress);
             }
             
             const newEdge = {

@@ -164,6 +164,35 @@ npm start
           [ 3.1.47 (Shared) ]
 ```
 
+### 📸 Screenshot
+
+![KNX-VIS Screenshot](docs/images/knx-vis-screenshot.png)
+
+*Actual working screenshot showing address sharing in action*
+
+**To add your screenshot:**
+1. Place the screenshot file in `docs/images/` directory
+2. Name it `knx-vis-screenshot.png` (or update the reference above)
+3. The screenshot will automatically appear in the documentation
+
+## ✅ Working Features
+
+### Address Sharing (Now Fixed!)
+- ✅ Multiple actuators can listen to the same group address
+- ✅ First connection generates new address
+- ✅ Subsequent connections reuse existing address
+- ✅ Visual indication with "(Shared)" label
+- ✅ Proper KNX broadcast/multicast behavior
+
+### Example Working Scenario
+```
+Connection 1: Button Press → Actuator 1 Switch
+  → Address: 3.1.47 (new)
+
+Connection 2: Button Press → Actuator 2 Switch
+  → Address: 3.1.47 (shared) ✅
+```
+
 ## 🔧 Technical Implementation
 
 ### Technology Stack
