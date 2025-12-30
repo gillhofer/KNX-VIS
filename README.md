@@ -166,14 +166,15 @@ npm start
 
 ### 📸 Screenshot
 
-![KNX-VIS Screenshot](docs/images/knx-vis-screenshot.png)
+![KNX-VIS Screenshot](Bildschirmfoto%20vom%202025-12-30%2014-30-08.png)
 
-*Actual working screenshot showing address sharing in action*
+*Actual working screenshot showing address sharing in action - Button Press connected to two Actuator Switches with shared KNX address 3.1.47*
 
-**To add your screenshot:**
-1. Place the screenshot file in `docs/images/` directory
-2. Name it `knx-vis-screenshot.png` (or update the reference above)
-3. The screenshot will automatically appear in the documentation
+**Screenshot Details:**
+- Shows KNX-VIS working interface
+- Demonstrates address sharing (both connections use 3.1.47)
+- Visualizes broadcast/multicast behavior
+- Displays direction indicators (↗ output, ↘ input)
 
 ## ✅ Working Features
 
@@ -254,7 +255,7 @@ src/
 ### Project Structure
 
 ```bash
-knx_web_gui/
+knx-vis/
 ├── public/               # Static assets
 ├── src/                  # Source code
 │   ├── components/       # React components
