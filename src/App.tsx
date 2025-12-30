@@ -221,12 +221,6 @@ const App: React.FC = () => {
         if (sourceComObject && targetComObject) {
           // Check if types match (simple string comparison for now)
           if (sourceComObject.type === targetComObject.type) {
-            // Check if this source already has a connection with the same KNX address
-            const existingEdge = edges.find(edge => 
-              edge.source === connection.source && 
-              edge.sourceHandle === connection.sourceHandle
-            );
-
             // Check if this source output already has a connection
             const existingEdge = edges.find(edge => 
               edge.source === connection.source && 
