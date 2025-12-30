@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import ReactFlow, {
   Controls,
   Background,
@@ -12,6 +12,8 @@ import ReactFlow, {
   Position
 } from 'reactflow';
 import 'reactflow/dist/style.css';
+import { useApi } from './hooks/useApi';
+import BackendStatus from './components/BackendStatus';
 
 // Custom KNX Device Node Component
 const KnxDeviceNode: React.FC<{ data: any }> = ({ data }) => {
@@ -213,34 +215,52 @@ const App: React.FC = () => {
       const targetNode = nodes.find(n => n.id === connection.target);
 
       if (sourceNode && targetNode) {
-        // Get the communication object types
-        const sourceComObject = sourceNode.data.comObjects?.[parseInt(connection.sourceHandle || '0')];
-        const targetComObject = targetNode.data.comObjects?.[parseInt(connection.targetHandle || '0')];
+        // Get the communication object types with proper handle validation
+        const sourceHandle = connection.sourceHandle || '0';
+        const targetHandle = connection.targetHandle || '0';
+        
+        // Validate handles are numeric
+        const sourceHandleIndex = parseInt(sourceHandle);
+        const targetHandleIndex = parseInt(targetHandle);
+        
+        if (isNaN(sourceHandleIndex) || isNaN(targetHandleIndex)) {
+          alert('Invalid connection: Handle indices must be numeric');
+          return;
+        }
+
+        const sourceComObject = sourceNode.data.comObjects?.[sourceHandleIndex];
+        const targetComObject = targetNode.data.comObjects?.[targetHandleIndex];
 
         // Validate that both communication objects exist and have matching types
         if (sourceComObject && targetComObject) {
           // Check if types match (simple string comparison for now)
           if (sourceComObject.type === targetComObject.type) {
-            // Check if this source output already has a connection
-            // For KNX broadcast, we want to reuse the address if connecting from same output
-            // Use a more robust approach that works even if handles are not set
-            const sourceKey = connection.sourceHandle 
-              ? `${connection.source}-${connection.sourceHandle}`
-              : connection.source;
-            
-            const existingEdge = edges.find(edge => {
-              const edgeKey = edge.sourceHandle 
-                ? `${edge.source}-${edge.sourceHandle}`
-                : edge.source;
-              return edgeKey === sourceKey;
+            // Robust address sharing logic
+            // Create a consistent source identifier for address sharing
+            const sourceIdentifier = `${connection.source}-${sourceHandle}`;
+
+            // Find existing edges from the same source output
+            const existingEdgesFromSource = edges.filter(edge => {
+              const edgeSourceHandle = edge.sourceHandle || '0';
+              return edge.source === connection.source && edgeSourceHandle === sourceHandle;
             });
 
             let knxAddress;
-            if (existingEdge?.data?.knxAddress) {
-              // Reuse the same KNX address for broadcast/multicast
-              knxAddress = existingEdge.data.knxAddress;
+            let isShared = false;
+            
+            // If we already have connections from this source output, reuse the address
+            if (existingEdgesFromSource.length > 0) {
+              // Use the address from the first existing connection
+              const firstExistingEdge = existingEdgesFromSource[0];
+              if (firstExistingEdge.data?.knxAddress) {
+                knxAddress = firstExistingEdge.data.knxAddress;
+                isShared = true; // This is a shared connection
+              } else {
+                // Fallback: generate new address if existing edge has no address
+                knxAddress = generateKnxAddress();
+              }
             } else {
-              // Generate new KNX address for first connection
+              // First connection from this source output - generate new address
               knxAddress = generateKnxAddress();
             }
             
@@ -255,7 +275,7 @@ const App: React.FC = () => {
                 targetName: targetComObject.name,
                 knxAddress: knxAddress,
                 addressType: 'Group Address',
-                isShared: !!existingEdge  // Mark if this address is shared
+                isShared: isShared  // Mark if this address is shared
               }
             };
             setEdges(prev => addEdge(newEdge, prev));
@@ -271,7 +291,7 @@ const App: React.FC = () => {
       // If we get here, connection was invalid
       alert('Invalid connection: Could not find communication objects');
     },
-    [nodes, setEdges]
+    [nodes, edges, setEdges]
   );
 
   return (
@@ -289,6 +309,7 @@ const App: React.FC = () => {
         <Controls />
         <Background />
       </ReactFlow>
+      <BackendStatus />
     </div>
   );
 };

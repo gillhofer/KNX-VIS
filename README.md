@@ -47,23 +47,57 @@ This is a **Mistral Vibe-coded brainstorming project** that demonstrates:
 ## 🚀 Getting Started
 
 ### Prerequisites
+
+**Frontend:**
 - Node.js (v16+ recommended)
 - npm or yarn
 - Modern web browser (Chrome, Firefox, Safari, Edge)
 
+**Backend:**
+- Python 3.9+
+- pip
+- Virtual environment (recommended)
+
 ### Installation
+
+#### Frontend Setup
 
 ```bash
 # Clone the repository (if not already cloned)
 git clone https://github.com/your-repo/knx-vis.git
 cd knx-vis
 
-# Install dependencies
+# Install frontend dependencies
 npm install
 
 # Start development server
 npm start
 ```
+
+#### Backend Setup
+
+```bash
+# Navigate to backend directory
+cd backend
+
+# Create virtual environment (recommended)
+python -m venv venv
+source venv/bin/activate  # Linux/Mac
+# venv\Scripts\activate  # Windows
+
+# Install backend dependencies
+pip install -r requirements.txt
+
+# Start FastAPI server
+python main.py
+```
+
+### Running the Complete System
+
+1. **Terminal 1**: Start backend server (`cd backend && python main.py`)
+2. **Terminal 2**: Start frontend server (`npm start`)
+3. **Browser**: Open http://localhost:3000
+4. **API Docs**: http://localhost:8000/api/docs
 
 ### Running the Application
 
