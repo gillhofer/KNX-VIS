@@ -1,0 +1,43 @@
+# Node.js
+node_modules/
+.npm
+.yarn
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# React
+build/
+dist/
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Logs
+debug.log
+error.log
+
+# Coverage
+coverage/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Misc
+*.bak
+*.tmp
+*.backup
