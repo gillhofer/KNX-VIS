@@ -1,140 +1,261 @@
 # KNX Web GUI - Web-based KNX Parameterization Tool
 
-## Overview
+## 🎯 Project Goal
 
-This repository contains the development of a **web-based KNX parameterization tool** with a Node-RED like GUI interface. The goal is to simplify KNX device configuration by abstracting away complex KNX addresses and focusing on visual device connections.
+**KNX Web GUI** is a web-based tool for simplifying KNX device parameterization using a Node-RED like visual interface. The goal is to make KNX configuration more accessible by abstracting away complex KNX addresses and focusing on device connections.
 
-## Project Status
+### Key Objectives:
+- ✅ **Visual Device Configuration**: Drag-and-drop interface for connecting KNX devices
+- ✅ **Abstracted KNX Addresses**: Hide complexity while maintaining proper KNX behavior
+- ✅ **Type-Safe Connections**: Ensure communication object compatibility
+- ✅ **Broadcast Support**: Multiple actuators can listen to the same group address
+- ✅ **Simplified Workflow**: Easier than traditional ETS parameterization
 
-🚀 **Early Development Phase**
-
-- ✅ Project planning completed
-- ✅ GUI framework research completed (React Flow selected)
-- ⏳ Setting up basic web framework structure
-- 📋 Detailed roadmap in [PROJECT_PLAN.md](PROJECT_PLAN.md)
-
-## Key Features (Planned)
-
-### 🎯 Core Concepts
-- **Visual Device Connection**: Drag-and-drop interface like Node-RED
-- **Abstracted KNX Addresses**: Hide complexity from end users
-- **Type-Safe Connections**: Ensure communication object compatibility
-- **Simplified Parameterization**: Easier than traditional ETS approach
-
-### 🔧 Technical Features
-- **React Flow Integration**: Node-based editor interface
-- **knxproj Parser**: Load and parse .knxprod device files
-- **Device Visualization**: Custom nodes for different KNX devices
-- **Connection Validation**: Type matching for communication objects
-- **Configuration Export**: Generate KNX project files
-
-## Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 - Node.js (v16+ recommended)
 - npm or yarn
-- Python 3.8+ (for knxproj integration)
+- Modern web browser (Chrome, Firefox, Safari, Edge)
 
 ### Installation
 
 ```bash
-# Clone the repository
+# Clone the repository (if not already cloned)
 git clone https://github.com/your-repo/knx_web_gui.git
 cd knx_web_gui
 
-# Install dependencies (coming soon)
+# Install dependencies
 npm install
 
 # Start development server
 npm start
 ```
 
-## Project Structure
+### Running the Application
+
+1. **Development Mode**:
+   ```bash
+   npm start
+   ```
+   - Runs on `http://localhost:3000`
+   - Hot reloading enabled
+   - Development tools available
+
+2. **Production Build**:
+   ```bash
+   npm run build
+   npm run serve
+   ```
+   - Optimized for production
+   - Minified assets
+   - Ready for deployment
+
+## 📋 Features
+
+### ✅ Implemented Features
+
+#### 1. **Visual Device Editor**
+- Node-based interface using React Flow
+- Custom KNX device nodes with communication objects
+- Drag-and-drop connections between devices
+- Zoom/pan functionality for large projects
+
+#### 2. **KNX Address Management**
+- Automatic KNX group address generation (1.2.3 format)
+- Address reuse for broadcast connections
+- Visual display of addresses on connection lines
+- Proper KNX address validation
+
+#### 3. **Communication Object System**
+- Input/Output port distinction with visual indicators
+- Type validation for connections
+- Direction indicators (↗ output, ↘ input)
+- Multiple communication objects per device
+
+#### 4. **Broadcast/Multicast Support**
+- Multiple actuators can listen to the same group address
+- Shared address visualization with "(Shared)" label
+- Proper KNX multicast behavior
+- Address reuse for same-source connections
+
+#### 5. **Connection Validation**
+- Type matching between communication objects
+- Error messages for invalid connections
+- Visual feedback for connection status
+- Proper KNX data type validation
+
+### 📌 Planned Features
+
+- [ ] **Device Library**: Pre-configured KNX device templates
+- [ ] **Project Save/Load**: Import/export configurations
+- [ ] **knxproj Integration**: Load devices from .knxprod files
+- [ ] **Advanced Validation**: Comprehensive type checking
+- [ ] **Undo/Redo**: Full history support
+- [ ] **Collaboration**: Multi-user editing
+
+## 🎨 User Interface
+
+### Main Components
+
+1. **Device Nodes**:
+   - Sensor nodes (output ports)
+   - Actuator nodes (input ports)
+   - Custom styling with direction indicators
+
+2. **Connections**:
+   - Curved lines between devices
+   - KNX address display on connections
+   - Broadcast indication for shared addresses
+
+3. **Controls**:
+   - Zoom in/out
+   - Pan navigation
+   - Fit view
+
+### Visual Elements
 
 ```
+[ MDT Push Button ]       [ MDT Actuator 1 ]
+┌─────────────────┐       ┌─────────────────┐
+│ Button Press 1.001 [↗] ●────→ Switch 1.001 [↘] ○ │
+│ Status      1.001 [↘]       Feedback 5.001 [↗] │
+└─────────────────┘       └─────────────────┘
+          [ 3.1.47 ]          ← KNX Group Address
+
+[ MDT Actuator 2 ]
+┌─────────────────┐
+│ Switch      1.001 [↘] ○ │  ← Same address (Broadcast)
+│ Feedback    5.001 [↗]   │
+└─────────────────┘
+          [ 3.1.47 (Shared) ]
+```
+
+## 🔧 Technical Implementation
+
+### Technology Stack
+
+- **Frontend**: React 18 + TypeScript
+- **UI Library**: React Flow (node-based editor)
+- **Styling**: Tailwind CSS + Custom CSS
+- **Build**: Vite / Create React App
+- **Type Safety**: TypeScript throughout
+
+### Architecture
+
+```
+src/
+├── components/       # React components
+├── utils/            # Utility functions
+├── App.tsx           # Main application
+├── index.tsx         # Entry point
+└── index.css         # Global styles
+```
+
+### Key Algorithms
+
+1. **KNX Address Generation**:
+   - Main Group: 1-31
+   - Middle Group: 0-7
+   - Sub Group: 0-255
+   - Format: `main.middle.sub`
+
+2. **Address Reuse**:
+   - Check existing connections from same source
+   - Reuse address for broadcast scenarios
+   - Mark as "Shared" for visualization
+
+3. **Type Validation**:
+   - Compare communication object types
+   - Allow only matching types
+   - Provide clear error messages
+
+## 📚 KNX Concepts
+
+### Group Addresses
+- **Format**: `1.2.3` (main.middle.sub)
+- **Purpose**: Identify communication channels
+- **Behavior**: Multiple devices can listen to same address (broadcast)
+
+### Communication Objects
+- **Input**: Receiving data (↘ red indicator)
+- **Output**: Sending data (↗ green indicator)
+- **Types**: DPT formats (1.001, 5.001, etc.)
+
+### Broadcast/Multicast
+- One sensor → Multiple actuators
+- Same group address for all
+- All receivers get the same command
+
+## 📋 Development
+
+### Project Structure
+
+```bash
 knx_web_gui/
-├── docs/                  # Documentation
-├── src/                   # Source code (to be created)
-│   ├── components/        # React components
-│   ├── utils/             # Utility functions
-│   └── App.tsx            # Main application
-├── public/                # Public assets
-├── .gitignore
-├── GUI_FRAMEWORK_RESEARCH.md  # Framework analysis
-├── PROJECT_PLAN.md        # Detailed project plan
-├── TODO.md                # Task list
-└── README.md              # This file
+├── public/               # Static assets
+├── src/                  # Source code
+│   ├── components/       # React components
+│   ├── utils/            # Utility functions
+│   ├── App.tsx           # Main application
+│   ├── index.tsx         # Entry point
+│   └── index.css         # Styles
+├── package.json          # Dependencies
+├── tsconfig.json         # TypeScript config
+├── README.md             # Documentation
+├── CHANGELOG.md          # Version history
+└── LICENSE               # GPL License
 ```
 
-## Development Roadmap
+### Available Scripts
 
-### Phase 1: Planning ✅
-- [x] Create detailed project plan
-- [x] Research GUI frameworks
-- [x] Define architecture
+- `npm start`: Start development server
+- `npm run build`: Create production build
+- `npm test`: Run tests
+- `npm run lint`: Lint code
+- `npm run format`: Format code
 
-### Phase 2: Core Development ⏳
-- [ ] Set up React + React Flow project
-- [ ] Create custom KNX device nodes
-- [ ] Implement connection validation
-- [ ] Integrate knxproj parser
+### Development Workflow
 
-### Phase 3: Testing & Refinement
-- [ ] Test with MDT devices
-- [ ] Improve UI/UX
-- [ ] Optimize performance
+1. **Feature Branches**: Create branches for new features
+2. **Commit Messages**: Follow conventional commits
+3. **Pull Requests**: Review before merging to main
+4. **Testing**: Test all changes thoroughly
+5. **Documentation**: Update docs with changes
 
-### Phase 4: Demo & Marketing
-- [ ] Create working prototype
-- [ ] Prepare marketing materials
-- [ ] Write documentation
+## 📄 License
 
-See [PROJECT_PLAN.md](PROJECT_PLAN.md) for detailed timeline and tasks.
+This project is licensed under the **GNU General Public License v3.0** - see the [LICENSE](LICENSE) file for details.
 
-## Technology Stack
+## 🤝 Contributing
 
-### Frontend
-- **React** with **TypeScript**
-- **React Flow** for node-based editor
-- **Vite** or **Create React App** for build system
-- **Tailwind CSS** or **Material UI** for styling
+We welcome contributions! Please follow these guidelines:
 
-### Backend (Planned)
-- **FastAPI** or **Node.js** for API
-- **knxproj** Python library for device parsing
-- **SQLite** or **local storage** for configuration
+1. **Fork the repository**
+2. **Create a feature branch**
+3. **Commit your changes**
+4. **Push to your branch**
+5. **Open a pull request**
 
-### Dev Tools
-- **ESLint** + **Prettier** for code quality
-- **Jest** + **React Testing Library** for tests
-- **GitHub Actions** for CI/CD
+### Contribution Guidelines
 
-## Contributing
+- Follow the existing code style
+- Write clear commit messages
+- Include tests for new features
+- Update documentation
+- Respect the GPL license
 
-We welcome contributions! Please see our contributing guidelines (coming soon).
-
-### How to Contribute
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push to your branch
-5. Open a pull request
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Resources
-
-- [Project Plan](PROJECT_PLAN.md) - Detailed development roadmap
-- [GUI Framework Research](GUI_FRAMEWORK_RESEARCH.md) - Framework analysis
-- [knxproj Repository](https://github.com/knxproj/knxproj) - KNX project parsing
-- [React Flow Documentation](https://reactflow.dev/) - Selected GUI framework
-
-## Contact
+## 📞 Contact
 
 For questions or discussions, please open an issue or contact the maintainers.
 
+## 🔗 Resources
+
+- [KNX Association](https://www.knx.org)
+- [React Flow Documentation](https://reactflow.dev/)
+- [TypeScript Handbook](https://www.typescriptlang.org/docs/)
+- [Tailwind CSS](https://tailwindcss.com/)
+
 ---
 
-*This project is in early development. Stay tuned for updates!* 🚀
+*KNX Web GUI is a work in progress. Stay tuned for updates as we continue to improve the KNX parameterization experience!* 🚀
