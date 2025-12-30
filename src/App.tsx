@@ -83,6 +83,10 @@ const CustomEdge: React.FC<{
 }) => {
   const edgePath = `M${sourceX},${sourceY} C${sourceX + 100},${sourceY} ${targetX - 100},${targetY} ${targetX},${targetY}`;
   
+  // Calculate position for the address label
+  const midX = (sourceX + targetX) / 2;
+  const midY = (sourceY + targetY) / 2;
+  
   return (
     <>
       <path
@@ -93,20 +97,35 @@ const CustomEdge: React.FC<{
         markerEnd={markerEnd}
       />
       {data?.knxAddress && (
-        <text>
-          <textPath
-            href={`#edge-${sourceX}-${sourceY}-${targetX}-${targetY}`}
+        <>
+          {/* Background rectangle for better visibility */}
+          <rect
+            x={midX - 40}
+            y={midY - 15}
+            width="80"
+            height="30"
+            rx="4"
+            ry="4"
+            fill="white"
+            stroke="#e5e7eb"
+            strokeWidth="1"
+          />
+          {/* KNX Address text */}
+          <text
+            x={midX}
+            y={midY + 4}
             style={{
               fontSize: '12px',
-              fill: '#6b7280',
-              dominantBaseline: 'middle',
-              textAnchor: 'middle'
+              fontWeight: '500',
+              fill: '#2563eb',
+              textAnchor: 'middle',
+              pointerEvents: 'none',
+              userSelect: 'none'
             }}
-            startOffset="50%"
           >
             {data.knxAddress}
-          </textPath>
-        </text>
+          </text>
+        </>
       )}
     </>
   );
@@ -187,7 +206,7 @@ const App: React.FC = () => {
             const newEdge = {
               ...connection,
               id: `edge-${connection.source}-${connection.target}-${Date.now()}`,
-              type: 'default',
+              type: 'custom',  // Use our custom edge type
               data: {
                 sourceType: sourceComObject.type,
                 targetType: targetComObject.type,
@@ -198,9 +217,6 @@ const App: React.FC = () => {
               }
             };
             setEdges(prev => addEdge(newEdge, prev));
-            
-            // Show the assigned KNX address
-            alert(`✅ Connection established!\nKNX Address: ${knxAddress}\nType: ${sourceComObject.type}`);
             return;
           } else {
             // Types don't match - show error
