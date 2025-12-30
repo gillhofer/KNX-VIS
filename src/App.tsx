@@ -23,7 +23,14 @@ const KnxDeviceNode: React.FC<{ data: any }> = ({ data }) => {
         {data.comObjects?.map((obj: any, index: number) => (
           <div key={obj.id} className="com-object" style={{ position: 'relative' }}>
             <div className="com-object-info">
-              {obj.name} ({obj.type})
+              <span className="com-object-name">{obj.name}</span>
+              <span className="com-object-type">({obj.type})</span>
+              {obj.direction === 'output' && (
+                <span className="direction-indicator output-indicator" title="Output">↗</span>
+              )}
+              {obj.direction === 'input' && (
+                <span className="direction-indicator input-indicator" title="Input">↘</span>
+              )}
             </div>
             {/* Add proper React Flow handles for each communication object */}
             {data.type === 'Sensor' ? (
@@ -150,8 +157,8 @@ const initialNodes: Node[] = [
       label: 'MDT Push Button',
       type: 'Sensor',
       comObjects: [
-        { id: '1', name: 'Button Press', type: '1.001' },
-        { id: '2', name: 'Status', type: '1.001' }
+        { id: '1', name: 'Button Press', type: '1.001', direction: 'output' },
+        { id: '2', name: 'Status', type: '1.001', direction: 'output' }
       ]
     }
   },
@@ -163,8 +170,8 @@ const initialNodes: Node[] = [
       label: 'MDT Actuator',
       type: 'Actuator',
       comObjects: [
-        { id: '1', name: 'Switch', type: '1.001' },
-        { id: '2', name: 'Feedback', type: '5.001' }  // Different type for testing
+        { id: '1', name: 'Switch', type: '1.001', direction: 'input' },
+        { id: '2', name: 'Feedback', type: '5.001', direction: 'input' }  // Different type for testing
       ]
     }
   }

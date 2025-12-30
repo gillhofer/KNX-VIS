@@ -39,6 +39,46 @@
   font-size: 0.85em;
   padding: 4px 0;
   color: #4b5563;
+  position: relative;
+}
+
+.com-object-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.com-object-name {
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.com-object-type {
+  color: #6b7280;
+  font-size: 0.85em;
+}
+
+.direction-indicator {
+  font-size: 0.9em;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.output-indicator {
+  background: #dcfce7;
+  color: #16a34a;
+  border: 1px solid #bbf7d0;
+}
+
+.input-indicator {
+  background: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
 }
 
 .com-object:nth-child(even) {
