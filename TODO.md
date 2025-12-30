@@ -3,9 +3,9 @@
 ## Current Tasks
 
 ### 🔄 In Progress
-- [ ] Set up basic web framework structure
-- [ ] Create React + React Flow project
-- [ ] Implement basic editor layout
+- [x] Set up basic web framework structure ✅
+- [x] Create React + React Flow project ✅
+- [x] Implement basic editor layout ✅
 
 ### ⏳ Pending
 - [ ] Integrate knxproj parser for .knxprod files
@@ -22,6 +22,10 @@
 - [x] Select React Flow as GUI framework
 - [x] Set up separate repository structure
 - [x] Create comprehensive documentation
+- [x] Initialize React project with TypeScript
+- [x] Install React Flow dependencies
+- [x] Create custom KNX device nodes
+- [x] Implement basic connection system
 
 ## Priority Levels
 
