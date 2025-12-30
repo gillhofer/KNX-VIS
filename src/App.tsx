@@ -223,18 +223,28 @@ const App: React.FC = () => {
           if (sourceComObject.type === targetComObject.type) {
             // Check if this source output already has a connection
             // For KNX broadcast, we want to reuse the address if connecting from same output
-            const sourceKey = `${connection.source}-${connection.sourceHandle}`;
+            // Use a more robust approach that works even if handles are not set
+            const sourceKey = connection.sourceHandle 
+              ? `${connection.source}-${connection.sourceHandle}`
+              : connection.source;
             
             const existingEdge = edges.find(edge => {
-              const edgeKey = `${edge.source}-${edge.sourceHandle}`;
+              const edgeKey = edge.sourceHandle 
+                ? `${edge.source}-${edge.sourceHandle}`
+                : edge.source;
               return edgeKey === sourceKey;
             });
 
             console.log('Debug: Checking for existing edge');
+            console.log('Source:', connection.source);
+            console.log('Source Handle:', connection.sourceHandle);
             console.log('Source Key:', sourceKey);
             console.log('Existing edges:', edges.length);
             edges.forEach((edge, index) => {
-              console.log(`Edge ${index}: ${edge.source}-${edge.sourceHandle} -> ${edge.target}-${edge.targetHandle}`);
+              const edgeKey = edge.sourceHandle 
+                ? `${edge.source}-${edge.sourceHandle}`
+                : edge.source;
+              console.log(`Edge ${index}: ${edgeKey} -> ${edge.target}-${edge.targetHandle}`);
             });
             console.log('Found existing edge:', existingEdge);
 
@@ -242,11 +252,11 @@ const App: React.FC = () => {
             if (existingEdge?.data?.knxAddress) {
               // Reuse the same KNX address for broadcast/multicast
               knxAddress = existingEdge.data.knxAddress;
-              console.log('Reusing address:', knxAddress);
+              console.log('✅ Reusing address:', knxAddress);
             } else {
               // Generate new KNX address for first connection
               knxAddress = generateKnxAddress();
-              console.log('Generated new address:', knxAddress);
+              console.log('🆕 Generated new address:', knxAddress);
             }
             
             const newEdge = {
