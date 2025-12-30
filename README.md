@@ -1,4 +1,4 @@
-# ⚠️ KNX-VIS - KNX Visual Integration System (Brainstorming/Proof-of-Concept)
+# ⚠️ KNX-VIS - KNX Visual Integration System 
 
 **⚠️ IMPORTANT: This is a Mistral Vibe-coded brainstorming project, NOT a working KNX parameterization tool!**
 

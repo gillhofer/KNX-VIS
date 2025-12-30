@@ -14,7 +14,7 @@ All notable changes to this project will be documented in this file.
 - Undo/redo support
 - Collaboration features
 
-## [0.1.0] - 2023-12-30
+## [0.1.0] - 2025-12-30
 
 ### Added
 - Initial React + React Flow project setup for KNX-VIS
@@ -42,7 +42,7 @@ All notable changes to this project will be documented in this file.
 - Direction indicator display
 - Connection type validation
 
-## [0.0.1] - 2023-12-30
+## [0.0.1] - 2025-12-30
 
 ### Added
 - Initial KNX-VIS project structure
