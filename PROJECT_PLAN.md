@@ -1,7 +1,7 @@
-# KNX Web-based Parameterization Tool - Project Plan
+# KNX-VIS - KNX Visual Integration System - Project Plan
 
 ## Overview
-Create a web-based KNX parameterization tool with a Node-RED like GUI that simplifies device configuration by abstracting KNX addresses and focusing on device connections.
+Create a web-based KNX parameterization tool (KNX-VIS) with a Node-RED like GUI that simplifies device configuration by abstracting KNX addresses and focusing on device connections.
 
 ## Project Goals
 1. **Simplify KNX parameterization** - Make it more accessible than ETS

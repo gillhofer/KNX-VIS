@@ -1,8 +1,8 @@
-# KNX Web GUI - Web-based KNX Parameterization Tool
+# KNX-VIS - KNX Visual Integration System
 
 ## 🎯 Project Goal
 
-**KNX Web GUI** is a web-based tool for simplifying KNX device parameterization using a Node-RED like visual interface. The goal is to make KNX configuration more accessible by abstracting away complex KNX addresses and focusing on device connections.
+**KNX-VIS (KNX Visual Integration System)** is a web-based tool for simplifying KNX device parameterization using a Node-RED like visual interface. The goal is to make KNX configuration more accessible by abstracting away complex KNX addresses and focusing on device connections.
 
 ### Key Objectives:
 - ✅ **Visual Device Configuration**: Drag-and-drop interface for connecting KNX devices
@@ -22,8 +22,8 @@
 
 ```bash
 # Clone the repository (if not already cloned)
-git clone https://github.com/your-repo/knx_web_gui.git
-cd knx_web_gui
+git clone https://github.com/your-repo/knx-vis.git
+cd knx-vis
 
 # Install dependencies
 npm install

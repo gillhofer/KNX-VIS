@@ -1,8 +1,8 @@
 {
-  "name": "knx-web-gui",
+  "name": "knx-vis",
   "version": "0.1.0",
   "private": true,
-  "description": "Web-based KNX Parameterization Tool with Node-RED like interface",
+  "description": "KNX Visual Integration System - Web-based KNX Parameterization Tool with Node-RED like interface",
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",

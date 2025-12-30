@@ -1,4 +1,4 @@
-# KNX Web GUI - Changelog
+# KNX-VIS - Changelog
 
 All notable changes to this project will be documented in this file.
 
@@ -15,7 +15,7 @@ All notable changes to this project will be documented in this file.
 ## [0.1.0] - 2023-12-30
 
 ### Added
-- Initial React + React Flow project setup
+- Initial React + React Flow project setup for KNX-VIS
 - Custom KNX device nodes with communication objects
 - KNX address generation (1.2.3 format)
 - Address reuse for broadcast/multicast connections
@@ -24,10 +24,10 @@ All notable changes to this project will be documented in this file.
 - Visual distinction between sensor and actuator nodes
 - Custom edge component with address display
 - Error handling for invalid connections
-- Comprehensive documentation
+- Comprehensive documentation for KNX-VIS
 
 ### Changed
-- Fixed KNX address reuse logic
+- Fixed KNX address reuse logic in KNX-VIS
 - Improved connection validation
 - Enhanced visual feedback
 - Corrected communication object directions
@@ -43,7 +43,7 @@ All notable changes to this project will be documented in this file.
 ## [0.0.1] - 2023-12-30
 
 ### Added
-- Initial project structure
+- Initial KNX-VIS project structure
 - Basic React Flow integration
 - KNX device node components
 - Connection system
@@ -51,7 +51,7 @@ All notable changes to this project will be documented in this file.
 - Project documentation
 
 ### Initial Release
-- First working prototype
+- First working KNX-VIS prototype
 - Basic KNX device connections
 - Visual editor interface
 - Foundation for future development
